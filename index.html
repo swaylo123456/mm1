@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0d1414;
+    --white: #edfaf7;
+    --accent: #00C9A7;
+    --accent2: #00F0CC;
+    --gray: #152222;
+    --gray2: #1e3030;
+    --muted: #6aada0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 5%;
+    background: rgba(13,20,20,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #1e3030;
+  }
+
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 3px; color: var(--accent); }
+  .logo span { color: var(--white); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+  nav ul a:hover { color: var(--white); }
+  .nav-cta { background: var(--accent); color: var(--black) !important; padding: 0.5rem 1.4rem; border-radius: 2px; font-weight: 500 !important; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero { min-height: 100vh; padding: 0 5%; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,201,167,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,201,167,0.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 80px 80px; } }
+
+  .hero-tag { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; animation: fadeUp 0.8s ease both; position: relative; z-index: 1; }
+  .hero-tag::before { content: ''; display: inline-block; width: 30px; height: 1px; background: var(--accent); }
+
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 12vw, 10rem); line-height: 0.92; letter-spacing: 2px; animation: fadeUp 0.8s 0.1s ease both; position: relative; z-index: 1; }
+  h1 .highlight { color: var(--accent); display: block; }
+
+  .hero-sub { max-width: 540px; margin-top: 2rem; font-size: 1.05rem; line-height: 1.75; color: var(--muted); animation: fadeUp 0.8s 0.2s ease both; position: relative; z-index: 1; }
+
+  .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; animation: fadeUp 0.8s 0.3s ease both; position: relative; z-index: 1; }
+
+  .btn-primary { background: var(--accent); color: var(--black); padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  .btn-secondary { border: 1px solid #1e3030; color: var(--white); padding: 0.9rem 2.2rem; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(0,201,167,0.05); }
+
+  .hero-stats { display: flex; gap: 3rem; margin-top: 5rem; border-top: 1px solid #1e3030; padding-top: 2.5rem; animation: fadeUp 0.8s 0.4s ease both; position: relative; z-index: 1; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  /* MARQUEE */
+  .marquee-bar { background: var(--accent); padding: 0.75rem 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-block; animation: marquee 25s linear infinite; }
+  .marquee-track span { font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 4px; color: var(--black); padding: 0 2rem; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 7rem 5%; }
+  .section-label { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 2px; line-height: 1; margin-bottom: 1.5rem; }
+
+  /* SERVICES */
+  #services { background: var(--black); }
+  .services-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+  .services-desc { color: var(--muted); line-height: 1.8; font-size: 1rem; max-width: 420px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #1e3030; }
+  .service-card { background: var(--black); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.3s; cursor: default; }
+  .service-card:hover { background: var(--gray); }
+  .service-card:hover .service-icon { color: var(--accent); }
+  .service-num { font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 3px; color: #1e3030; margin-bottom: 2rem; }
+  .service-icon { font-size: 2rem; margin-bottom: 1.5rem; transition: color 0.3s; line-height: 1; }
+  .service-card h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: 0.5px; }
+  .service-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+
+  /* PROCESS */
+  #process { background: var(--gray); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; position: relative; }
+  .process-steps::before { content: ''; position: absolute; top: 2rem; left: 2rem; right: 2rem; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); z-index: 0; }
+  .process-step { position: relative; z-index: 1; }
+  .step-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); margin-bottom: 1.5rem; position: relative; }
+  .step-dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(0,201,167,0.3); }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: #1e3030; line-height: 1; margin-bottom: 0.5rem; }
+  .process-step h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.6rem; letter-spacing: 0.5px; }
+  .process-step p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+
+  /* WHY US */
+  #why { background: var(--black); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+  .why-visual { background: var(--gray); border: 1px solid #1e3030; border-radius: 4px; padding: 3rem; position: relative; overflow: hidden; }
+  .why-visual::before { content: 'MS'; font-family: 'Bebas Neue', sans-serif; font-size: 12rem; color: rgba(0,201,167,0.04); position: absolute; bottom: -2rem; right: -1rem; letter-spacing: -5px; }
+  .benefit-list { list-style: none; }
+  .benefit-list li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid #1e3030; font-size: 0.95rem; color: #a8d8d0; line-height: 1.6; }
+  .benefit-list li:last-child { border-bottom: none; }
+  .benefit-check { width: 22px; height: 22px; min-width: 22px; border-radius: 50%; background: rgba(0,201,167,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--accent); margin-top: 1px; }
+  .why-feature { margin-bottom: 2rem; }
+  .why-feature h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .why-feature p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--gray); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .testimonial-card { background: var(--black); border: 1px solid #1e3030; padding: 2rem; border-radius: 4px; position: relative; }
+  .testimonial-card::before { content: '"'; font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: var(--accent); opacity: 0.15; position: absolute; top: 0.5rem; left: 1.5rem; line-height: 1; }
+  .testimonial-text { font-size: 0.9rem; line-height: 1.75; color: #a8d8d0; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .author-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; color: var(--black); flex-shrink: 0; }
+  .author-name { font-size: 0.88rem; font-weight: 500; }
+  .author-role { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* PORTAL */
+  #portal { background: var(--gray); }
+  .portal-tabs { display: flex; margin-top: 2.5rem; border-bottom: 1px solid #1e3030; }
+  .tab-btn { background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding: 0.85rem 1.8rem; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; margin-bottom: -1px; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn:hover { color: var(--white); }
+  .tab-panel { display: none; padding-top: 2.5rem; }
+  .tab-panel.active { display: block; }
+  .portal-form-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+  .pf-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .pf-input { width: 100%; background: #0d1a1a; border: 1px solid #1e3535; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; padding: 0.6rem 0.85rem; border-radius: 2px; outline: none; transition: border-color 0.2s; }
+  .pf-input:focus { border-color: var(--accent); }
+  .pf-input::placeholder { color: #2e4a46; }
+  .btn-add { background: var(--accent); color: var(--black); border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.65rem 1.2rem; border-radius: 2px; white-space: nowrap; transition: opacity 0.2s; }
+  .btn-add:hover { opacity: 0.85; }
+  .btn-del { background: none; border: 1px solid #1e3030; cursor: pointer; color: var(--muted); font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 2px; transition: border-color 0.2s, color 0.2s; }
+  .btn-del:hover { border-color: #e24b4a; color: #e24b4a; }
+  .portal-table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+  table.portal-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .portal-table th { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0.6rem 1rem; border-bottom: 1px solid #1e3030; }
+  .portal-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #1e3030; color: #a8d8d0; }
+  .portal-table tr:hover td { background: rgba(0,201,167,0.03); }
+  .portal-table .num { text-align: right; }
+  .badge-paid { background: rgba(29,158,117,0.15); color: #1d9e75; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 2px; }
+  .badge-due  { background: rgba(186,117,23,0.15); color: #ef9f27; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 2px; }
+  .portal-summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 2rem; }
+  .sum-card { background: #0d1a1a; border: 1px solid #1e3030; border-radius: 2px; padding: 1.25rem 1.5rem; }
+  .sum-card-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .sum-card-val { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 1px; line-height: 1; }
+  .sum-card-val.accent { color: var(--accent); }
+  .sum-card-val.red    { color: #e24b4a; }
+  .sum-card-val.blue   { color: #00F0CC; }
+  .expense-form-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+  .month-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .month-bar select { background: #0d1a1a; border: 1px solid #1e3535; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; padding: 0.5rem 0.85rem; border-radius: 2px; outline: none; }
+  .month-bar select:focus { border-color: var(--accent); }
+  .month-bar label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .net-bar { display: flex; align-items: center; gap: 2rem; margin-top: 2rem; background: #0d1a1a; border: 1px solid #1e3030; padding: 1.25rem 1.5rem; border-radius: 2px; }
+  .net-bar-item { flex: 1; }
+  .net-bar-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  .net-bar-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 1px; }
+  .net-divider { width: 1px; height: 48px; background: #1e3030; }
+
+  /* CTA */
+  #cta { background: var(--accent); padding: 6rem 5%; text-align: center; }
+  #cta h2 { color: var(--black); font-size: clamp(3rem, 7vw, 5.5rem); }
+  #cta p { color: rgba(0,0,0,0.6); margin: 1rem auto 2.5rem; max-width: 500px; font-size: 1.05rem; line-height: 1.7; }
+  .btn-dark { background: var(--black); color: var(--accent); padding: 1rem 2.5rem; font-size: 0.9rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 2px; display: inline-block; transition: transform 0.2s; }
+  .btn-dark:hover { transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { background: var(--black); border-top: 1px solid #1e3030; padding: 4rem 5%; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 3px; color: var(--accent); margin-bottom: 1rem; }
+  .footer-logo span { color: var(--white); }
+  .footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--white); margin-bottom: 1.25rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid #1e3030; padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #2e4a46; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+
+  /* ════════════════════════════════
+     RESPONSIVE — TABLET (≤900px)
+  ════════════════════════════════ */
+  @media (max-width: 900px) {
+    section { padding: 5rem 5%; }
+    .services-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid  { grid-template-columns: 1fr 1fr; }
+    .why-grid       { grid-template-columns: 1fr; gap: 2.5rem; }
+    .process-steps  { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .footer-grid    { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    nav ul          { display: none; }
+    .hero-stats     { gap: 1.5rem; flex-wrap: wrap; }
+    .portal-form-row, .expense-form-row { grid-template-columns: 1fr 1fr; }
+    .portal-summary { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: clamp(3.5rem, 10vw, 6rem); }
+    .net-bar { flex-wrap: wrap; gap: 1rem; }
+    .net-divider { display: none; }
+  }
+
+  /* ════════════════════════════════
+     RESPONSIVE — MOBILE (≤600px)
+  ════════════════════════════════ */
+  @media (max-width: 600px) {
+    section { padding: 4rem 4%; }
+    #cta    { padding: 4rem 4%; }
+
+    /* NAV */
+    nav { padding: 1rem 4%; }
+    nav ul { display: none; }
+    .logo { font-size: 1.3rem; }
+
+    /* HERO */
+    .hero { padding: 0 4%; justify-content: flex-end; padding-bottom: 3rem; min-height: 100svh; }
+    h1 { font-size: clamp(3rem, 14vw, 5rem); line-height: 0.95; }
+    .hero-tag { font-size: 0.65rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .hero-sub { font-size: 0.92rem; margin-top: 1.2rem; }
+    .hero-actions { flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    .btn-primary, .btn-secondary { text-align: center; padding: 0.85rem 1.6rem; font-size: 0.82rem; }
+    .hero-stats { gap: 1.2rem; margin-top: 2.5rem; padding-top: 1.5rem; flex-wrap: wrap; }
+    .stat-num { font-size: 2rem; }
+    .stat-label { font-size: 0.68rem; letter-spacing: 1px; }
+
+    /* MARQUEE */
+    .marquee-track span { font-size: 0.8rem; padding: 0 1rem; }
+
+    /* SECTIONS */
+    h2 { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .section-label { font-size: 0.65rem; letter-spacing: 2px; }
+
+    /* SERVICES */
+    .services-intro { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .services-grid  { grid-template-columns: 1fr; gap: 1px; }
+    .service-card   { padding: 1.75rem 1.4rem; }
+    .service-icon   { font-size: 1.6rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1rem; }
+    .service-card p  { font-size: 0.82rem; }
+
+    /* PROCESS */
+    .process-steps { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .step-num { font-size: 2rem; }
+    .process-step h3 { font-size: 0.95rem; }
+
+    /* WHY */
+    .why-visual { padding: 1.75rem 1.25rem; }
+    .benefit-list li { font-size: 0.87rem; padding: 1rem 0; gap: 0.75rem; }
+    .why-feature h3 { font-size: 1.4rem; }
+    .why-feature { margin-bottom: 1.25rem; }
+
+    /* TESTIMONIALS */
+    .testimonials-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+    .testimonial-card  { padding: 1.5rem; }
+    .testimonial-text  { font-size: 0.85rem; }
+
+    /* PORTAL */
+    .portal-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+    .tab-btn { font-size: 0.72rem; padding: 0.75rem 1.1rem; white-space: nowrap; }
+    .portal-form-row, .expense-form-row { grid-template-columns: 1fr; }
+    .portal-form-row > div:last-child,
+    .expense-form-row > div:last-child { margin-top: 0.25rem; }
+    .btn-add { width: 100%; }
+    .portal-summary { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .sum-card { padding: 1rem; }
+    .sum-card-val { font-size: 1.5rem; }
+    .net-bar { flex-direction: column; gap: 1rem; padding: 1rem; }
+    .net-bar-item { display: flex; justify-content: space-between; align-items: center; }
+    .net-bar-label { margin-bottom: 0; }
+    .net-divider { display: none; }
+    .portal-table-wrap { font-size: 0.8rem; }
+    .portal-table th, .portal-table td { padding: 0.5rem 0.6rem; }
+    div[style*="grid-template-columns:1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
+
+    /* CTA */
+    #cta h2 { font-size: clamp(2rem, 10vw, 3.5rem); }
+    .btn-dark { padding: 0.85rem 2rem; font-size: 0.85rem; }
+
+    /* FOOTER */
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-desc { max-width: 100%; }
+    footer { padding: 3rem 4%; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* ════════════════════════════════
+     TOUCH DEVICES — disable magnetic
+     & heavy canvas effects
+  ════════════════════════════════ */
+  @media (hover: none) {
+    .service-card, .btn-primary, .btn-secondary, .btn-dark, .btn-add, .nav-cta {
+      transform: none !important;
+      transition: background 0.2s, opacity 0.2s !important;
+    }
+    /* make tap targets bigger */
+    .btn-primary, .btn-secondary, .btn-dark { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+    .tab-btn { min-height: 44px; }
+    .btn-add { min-height: 44px; }
+    nav ul a { min-height: 44px; display: flex; align-items: center; }
+  }
+
+  /* ── CIRCUIT BOARD ANIMATION ── */
+  #circuit-canvas { opacity: 1; }
+
+
+  /* ── PARTICLE NETWORK ── */
+  #particle-net { opacity: 1; }
+
+
+  /* ── MAGNETIC HOVER ── */
+  .btn-primary,
+  .btn-secondary,
+  .btn-dark,
+  .btn-add,
+  .service-card {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.4, 1), background 0.3s, opacity 0.2s;
+    will-change: transform;
+  }
+  .service-card {
+    transform-style: preserve-3d;
+  }
+
+
+  /* ── HAMBURGER MENU ── */
+  .ham-btn {
+    display: none;
+    flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    padding: 4px; z-index: 200;
+  }
+  .ham-btn span {
+    display: block; width: 24px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .ham-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .ham-btn.open span:nth-child(2) { opacity: 0; }
+  .ham-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(13,20,20,0.98);
+    backdrop-filter: blur(16px);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-nav.open { display: flex; animation: fadeIn 0.25s ease; }
+  .mobile-nav a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; letter-spacing: 4px;
+    color: var(--white); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-nav a:hover, .mobile-nav a:active { color: var(--accent); }
+  .mobile-nav .mob-cta {
+    background: var(--accent); color: var(--black) !important;
+    padding: 0.8rem 2.5rem; border-radius: 2px; font-size: 1.4rem !important;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 900px) {
+    .ham-btn { display: flex; }
+  }
+
+
+  /* touch tap highlight removal */
+  * { -webkit-tap-highlight-color: rgba(0,201,167,0.15); }
+  /* smooth scroll for all */
+  html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+  /* safe area for notched phones */
+  body { padding-bottom: env(safe-area-inset-bottom); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MS<span> Automation</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#portal">Portal</a></li>
+    <li><a href="#cta" class="nav-cta">Get Started</a></li>
+  </ul>
+  <button class="ham-btn" id="ham-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#process" onclick="closeNav()">Process</a>
+  <a href="#why" onclick="closeNav()">Why Us</a>
+  <a href="#testimonials" onclick="closeNav()">Clients</a>
+  <a href="#portal" onclick="closeNav()">Portal</a>
+  <a href="#cta" class="mob-cta" onclick="closeNav()">Get Started</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <canvas id="particle-net" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+  <div class="hero-tag">Industrial &amp; Business Automation</div>
+  <h1>Future Is<span class="highlight">Automated.</span></h1>
+  <p class="hero-sub">MS Automation delivers end-to-end automation solutions that cut costs, eliminate errors, and transform the way your business operates.</p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn-primary">Start a Project</a>
+    <a href="#services" class="btn-secondary">Our Services</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">200+</div><div class="stat-label">Projects Delivered</div></div>
+    <div><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div><div class="stat-num">12+</div><div class="stat-label">Years Experience</div></div>
+    <div><div class="stat-num">40%</div><div class="stat-label">Avg Cost Reduction</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>PLC Programming</span><span>•</span><span>Industrial Robotics</span><span>•</span><span>Process Automation</span><span>•</span><span>SCADA Systems</span><span>•</span><span>IoT Integration</span><span>•</span><span>HMI Development</span><span>•</span><span>Control Systems</span><span>•</span>
+    <span>PLC Programming</span><span>•</span><span>Industrial Robotics</span><span>•</span><span>Process Automation</span><span>•</span><span>SCADA Systems</span><span>•</span><span>IoT Integration</span><span>•</span><span>HMI Development</span><span>•</span><span>Control Systems</span><span>•</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" style="position:relative;overflow:hidden;">
+  <canvas id="circuit-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+  <div style="position:relative;z-index:1;">
+  <div class="services-intro">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2>AUTOMATION<br>SOLUTIONS</h2>
+    </div>
+    <p class="services-desc">From concept to commissioning, we engineer intelligent automation systems tailored to your operational goals — maximizing throughput, precision, and reliability.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card"><div class="service-num">01</div><div class="service-icon">⚙</div><h3>PLC &amp; Control Systems</h3><p>Design, programming, and commissioning of PLC-based control systems for manufacturing and industrial processes.</p></div>
+    <div class="service-card"><div class="service-num">02</div><div class="service-icon">🤖</div><h3>Robotic Automation</h3><p>Integration of industrial robots for assembly, welding, pick-and-place, and material handling operations.</p></div>
+    <div class="service-card"><div class="service-num">03</div><div class="service-icon">📊</div><h3>SCADA &amp; HMI</h3><p>Custom SCADA and HMI solutions providing real-time visibility and intuitive operator control over your processes.</p></div>
+    <div class="service-card"><div class="service-num">04</div><div class="service-icon">🌐</div><h3>IoT &amp; Industry 4.0</h3><p>Smart factory connectivity, remote monitoring, predictive maintenance, and data analytics platforms.</p></div>
+    <div class="service-card"><div class="service-num">05</div><div class="service-icon">🔧</div><h3>Panel Design &amp; Build</h3><p>Complete electrical panel fabrication, wiring, and testing to the highest safety and quality standards.</p></div>
+    <div class="service-card"><div class="service-num">06</div><div class="service-icon">📋</div><h3>Maintenance &amp; Support</h3><p>Ongoing AMC contracts, emergency breakdown support, and system upgrades to keep operations running.</p></div>
+  </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <h2>OUR PROCESS</h2>
+  <div class="process-steps reveal">
+    <div class="process-step"><div class="step-dot"></div><div class="step-num">01</div><h3>Discovery &amp; Audit</h3><p>We assess your existing processes, pain points, and goals to define the ideal automation strategy.</p></div>
+    <div class="process-step"><div class="step-dot"></div><div class="step-num">02</div><h3>Design &amp; Engineer</h3><p>Our engineers develop a detailed technical design — hardware specs, software architecture, and timelines.</p></div>
+    <div class="process-step"><div class="step-dot"></div><div class="step-num">03</div><h3>Build &amp; Integrate</h3><p>Fabrication, programming, and full system integration on-site with minimal disruption to operations.</p></div>
+    <div class="process-step"><div class="step-dot"></div><div class="step-num">04</div><h3>Test &amp; Handover</h3><p>Rigorous UAT testing, team training, documentation, and ongoing support to ensure long-term success.</p></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Why MS Automation</div>
+      <h2>BUILT ON<br>EXPERTISE</h2>
+      <div class="why-feature" style="margin-top:2rem;"><h3>End-to-End Ownership</h3><p>We handle everything from design to delivery — one partner, full accountability.</p></div>
+      <div class="why-feature"><h3>Industry Agnostic</h3><p>Food &amp; beverage, pharma, textiles, automotive, packaging — we speak your language.</p></div>
+      <div class="why-feature"><h3>Fast Deployment</h3><p>Lean processes and a dedicated team mean your project goes live on schedule, every time.</p></div>
+    </div>
+    <div class="why-visual reveal">
+      <ul class="benefit-list">
+        <li><div class="benefit-check">✓</div>Certified automation engineers with 12+ years field experience</li>
+        <li><div class="benefit-check">✓</div>Partnerships with Siemens, Allen-Bradley, Mitsubishi &amp; more</li>
+        <li><div class="benefit-check">✓</div>ROI-focused designs that pay for themselves within 18 months</li>
+        <li><div class="benefit-check">✓</div>24/7 remote monitoring and rapid on-site response</li>
+        <li><div class="benefit-check">✓</div>Transparent pricing with no hidden costs</li>
+        <li><div class="benefit-check">✓</div>Local team based in Gujarat — we understand your industry</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Client Voices</div>
+  <h2>WHAT CLIENTS SAY</h2>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <p class="testimonial-text">MS Automation transformed our production line. Downtime dropped by 60% in the first three months. Their team was professional, on-time, and the quality of work is outstanding.</p>
+      <div class="testimonial-author"><div class="author-avatar">RK</div><div><div class="author-name">Rajesh Kothari</div><div class="author-role">Plant Manager, Kothari Textiles</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">The SCADA system they built gives us real-time visibility we never had before. We caught a major equipment fault before it became a costly failure. Highly recommended.</p>
+      <div class="testimonial-author"><div class="author-avatar">PM</div><div><div class="author-name">Priya Mehta</div><div class="author-role">Operations Head, Mehta Pharma</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">From the first meeting, MS Automation understood exactly what we needed. The robotic cell they installed improved our throughput by 45%. A game changer for our facility.</p>
+      <div class="testimonial-author"><div class="author-avatar">AS</div><div><div class="author-name">Amit Shah</div><div class="author-role">Director, Shah Engineering Works</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAL -->
+<section id="portal">
+  <div class="section-label">Internal Tools</div>
+  <h2>BUSINESS PORTAL</h2>
+  <div class="portal-tabs">
+    <button class="tab-btn active" onclick="switchTab('salary')">Worker Salaries</button>
+    <button class="tab-btn" onclick="switchTab('expense')">Monthly Expenses</button>
+    <button class="tab-btn" onclick="switchTab('summary')">Summary &amp; Calculator</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-salary">
+    <div class="month-bar">
+      <label>Month</label>
+      <select id="sal-month" onchange="renderSalaryTable()"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+      <select id="sal-year" onchange="renderSalaryTable()"><option>2024</option><option selected>2025</option><option>2026</option></select>
+    </div>
+    <div class="portal-form-row">
+      <div><div class="pf-label">Worker Name</div><input class="pf-input" id="sal-name" placeholder="e.g. Ravi Patel" /></div>
+      <div><div class="pf-label">Role</div><input class="pf-input" id="sal-role" placeholder="e.g. Technician" /></div>
+      <div><div class="pf-label">Salary (&#8377;)</div><input class="pf-input" id="sal-amount" type="number" placeholder="25000" /></div>
+      <div><div class="pf-label">&nbsp;</div><button class="btn-add" onclick="addWorker()">+ Add</button></div>
+    </div>
+    <div class="portal-table-wrap">
+      <table class="portal-table">
+        <thead><tr><th>#</th><th>Worker Name</th><th>Role</th><th class="num">Salary (&#8377;)</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="salary-body"></tbody>
+      </table>
+    </div>
+    <div class="portal-summary" style="grid-template-columns:repeat(3,1fr);margin-top:1.5rem;">
+      <div class="sum-card"><div class="sum-card-label">Total Workers</div><div class="sum-card-val accent" id="sal-count">0</div></div>
+      <div class="sum-card"><div class="sum-card-label">Total Salary Payout</div><div class="sum-card-val red" id="sal-total">&#8377;0</div></div>
+      <div class="sum-card"><div class="sum-card-label">Avg Per Worker</div><div class="sum-card-val blue" id="sal-avg">&#8377;0</div></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-expense">
+    <div class="month-bar">
+      <label>Month</label>
+      <select id="exp-month" onchange="renderExpenseTable()"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+      <select id="exp-year" onchange="renderExpenseTable()"><option>2024</option><option selected>2025</option><option>2026</option></select>
+    </div>
+    <div class="expense-form-row">
+      <div><div class="pf-label">Expense Description</div><input class="pf-input" id="exp-desc" placeholder="e.g. Raw Materials" /></div>
+      <div><div class="pf-label">Category</div><select class="pf-input" id="exp-cat"><option>Materials</option><option>Utilities</option><option>Transport</option><option>Equipment</option><option>Office</option><option>Maintenance</option><option>Other</option></select></div>
+      <div><div class="pf-label">Amount (&#8377;)</div><input class="pf-input" id="exp-amount" type="number" placeholder="5000" /></div>
+      <div><div class="pf-label">&nbsp;</div><button class="btn-add" onclick="addExpense()">+ Add</button></div>
+    </div>
+    <div class="portal-table-wrap">
+      <table class="portal-table">
+        <thead><tr><th>#</th><th>Description</th><th>Category</th><th class="num">Amount (&#8377;)</th><th>Action</th></tr></thead>
+        <tbody id="expense-body"></tbody>
+      </table>
+    </div>
+    <div class="portal-summary" style="grid-template-columns:repeat(3,1fr);margin-top:1.5rem;">
+      <div class="sum-card"><div class="sum-card-label">Total Entries</div><div class="sum-card-val accent" id="exp-count">0</div></div>
+      <div class="sum-card"><div class="sum-card-label">Total Expenses</div><div class="sum-card-val red" id="exp-total">&#8377;0</div></div>
+      <div class="sum-card"><div class="sum-card-label">Largest Expense</div><div class="sum-card-val blue" id="exp-max">&#8377;0</div></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-summary">
+    <div class="month-bar">
+      <label>Month</label>
+      <select id="sum-month" onchange="renderSummary()"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+      <select id="sum-year" onchange="renderSummary()"><option>2024</option><option selected>2025</option><option>2026</option></select>
+    </div>
+    <div class="portal-summary">
+      <div class="sum-card"><div class="sum-card-label">Total Salary</div><div class="sum-card-val red" id="sum-salary">&#8377;0</div></div>
+      <div class="sum-card"><div class="sum-card-label">Total Expenses</div><div class="sum-card-val red" id="sum-expense">&#8377;0</div></div>
+      <div class="sum-card"><div class="sum-card-label">Total Outflow</div><div class="sum-card-val accent" id="sum-total">&#8377;0</div></div>
+      <div class="sum-card"><div class="sum-card-label">Workers This Month</div><div class="sum-card-val blue" id="sum-workers">0</div></div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <div class="section-label" style="margin-bottom:1rem;">Quick Calculator</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+        <div><div class="pf-label">Expected Revenue (&#8377;)</div><input class="pf-input" id="calc-revenue" type="number" placeholder="500000" oninput="calcProfit()" /></div>
+        <div><div class="pf-label">Extra Costs (&#8377;)</div><input class="pf-input" id="calc-extra" type="number" placeholder="10000" oninput="calcProfit()" /></div>
+        <div><div class="pf-label">Tax Rate (%)</div><input class="pf-input" id="calc-tax" type="number" placeholder="18" oninput="calcProfit()" /></div>
+      </div>
+      <div class="net-bar">
+        <div class="net-bar-item"><div class="net-bar-label">Revenue</div><div class="net-bar-val" style="color:var(--accent)" id="calc-out-rev">&#8377;0</div></div>
+        <div class="net-divider"></div>
+        <div class="net-bar-item"><div class="net-bar-label">Total Costs</div><div class="net-bar-val" style="color:#e24b4a" id="calc-out-cost">&#8377;0</div></div>
+        <div class="net-divider"></div>
+        <div class="net-bar-item"><div class="net-bar-label">Tax Amount</div><div class="net-bar-val" style="color:#ef9f27" id="calc-out-tax">&#8377;0</div></div>
+        <div class="net-divider"></div>
+        <div class="net-bar-item"><div class="net-bar-label">Net Profit / Loss</div><div class="net-bar-val" id="calc-out-profit">&#8377;0</div></div>
+      </div>
+    </div>
+    <div class="portal-table-wrap" style="margin-top:2rem;">
+      <table class="portal-table">
+        <thead><tr><th>Category</th><th class="num">Amount (&#8377;)</th><th class="num">% of Total Cost</th></tr></thead>
+        <tbody id="breakdown-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2>LET'S AUTOMATE<br>YOUR FUTURE</h2>
+  <p>Tell us about your project and get a free consultation from our engineering team.</p>
+  <a href="mailto:info@msautomation.in" class="btn-dark">Get Free Consultation</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">MS<span> Automation</span></div>
+      <p class="footer-desc">Engineering intelligent automation solutions that drive efficiency, reliability, and growth for industries across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul><li><a href="#">PLC Systems</a></li><li><a href="#">Robotics</a></li><li><a href="#">SCADA &amp; HMI</a></li><li><a href="#">IoT Solutions</a></li><li><a href="#">Panel Building</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul><li><a href="#">About Us</a></li><li><a href="#">Projects</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul><li><a href="#">Rajkot, Gujarat</a></li><li><a href="#">info@msautomation.in</a></li><li><a href="#">+91 90235 15014</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MS Automation. All rights reserved.</span>
+    <span>Made in Gujarat 🇮🇳</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Portal
+  const workers = [], expenses = [];
+  function fmt(n){ return '&#8377;' + Math.round(n).toLocaleString('en-IN'); }
+
+  function switchTab(name){
+    document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',['salary','expense','summary'][i]===name));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('tab-'+name).classList.add('active');
+    if(name==='summary') renderSummary();
+  }
+
+  function addWorker(){
+    const name=document.getElementById('sal-name').value.trim(), role=document.getElementById('sal-role').value.trim();
+    const amt=parseFloat(document.getElementById('sal-amount').value);
+    const month=document.getElementById('sal-month').value, year=document.getElementById('sal-year').value;
+    if(!name||!amt) return alert('Please enter worker name and salary.');
+    workers.push({id:Date.now(),name,role:role||'Staff',amount:amt,month,year,paid:false});
+    document.getElementById('sal-name').value=''; document.getElementById('sal-role').value=''; document.getElementById('sal-amount').value='';
+    renderSalaryTable();
+  }
+  function togglePaid(id){ const w=workers.find(x=>x.id===id); if(w) w.paid=!w.paid; renderSalaryTable(); }
+  function deleteWorker(id){ workers.splice(workers.findIndex(x=>x.id===id),1); renderSalaryTable(); }
+  function renderSalaryTable(){
+    const month=document.getElementById('sal-month').value, year=document.getElementById('sal-year').value;
+    const f=workers.filter(w=>w.month===month&&w.year===year);
+    const tbody=document.getElementById('salary-body');
+    tbody.innerHTML=f.length===0?'<tr><td colspan="6" style="text-align:center;color:#2e4a46;padding:2rem;">No workers added for this month.</td></tr>':f.map((w,i)=>`<tr><td style="color:#2e4a46">${i+1}</td><td style="font-weight:500">${w.name}</td><td style="color:var(--muted)">${w.role}</td><td class="num" style="color:var(--accent);font-family:'Bebas Neue',sans-serif;font-size:1.1rem">${fmt(w.amount)}</td><td><span onclick="togglePaid(${w.id})" style="cursor:pointer" class="${w.paid?'badge-paid':'badge-due'}">${w.paid?'Paid':'Due'}</span></td><td><button class="btn-del" onclick="deleteWorker(${w.id})">Remove</button></td></tr>`).join('');
+    const total=f.reduce((s,w)=>s+w.amount,0), avg=f.length?total/f.length:0;
+    document.getElementById('sal-count').textContent=f.length;
+    document.getElementById('sal-total').innerHTML=fmt(total);
+    document.getElementById('sal-avg').innerHTML=fmt(avg);
+  }
+
+  function addExpense(){
+    const desc=document.getElementById('exp-desc').value.trim(), cat=document.getElementById('exp-cat').value;
+    const amt=parseFloat(document.getElementById('exp-amount').value);
+    const month=document.getElementById('exp-month').value, year=document.getElementById('exp-year').value;
+    if(!desc||!amt) return alert('Please enter description and amount.');
+    expenses.push({id:Date.now(),desc,cat,amount:amt,month,year});
+    document.getElementById('exp-desc').value=''; document.getElementById('exp-amount').value='';
+    renderExpenseTable();
+  }
+  function deleteExpense(id){ expenses.splice(expenses.findIndex(x=>x.id===id),1); renderExpenseTable(); }
+  function renderExpenseTable(){
+    const month=document.getElementById('exp-month').value, year=document.getElementById('exp-year').value;
+    const f=expenses.filter(e=>e.month===month&&e.year===year);
+    const tbody=document.getElementById('expense-body');
+    tbody.innerHTML=f.length===0?'<tr><td colspan="5" style="text-align:center;color:#2e4a46;padding:2rem;">No expenses added for this month.</td></tr>':f.map((e,i)=>`<tr><td style="color:#2e4a46">${i+1}</td><td style="font-weight:500">${e.desc}</td><td><span style="background:#1e3030;color:var(--muted);font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:2px">${e.cat}</span></td><td class="num" style="color:#e24b4a;font-family:'Bebas Neue',sans-serif;font-size:1.1rem">${fmt(e.amount)}</td><td><button class="btn-del" onclick="deleteExpense(${e.id})">Remove</button></td></tr>`).join('');
+    const total=f.reduce((s,e)=>s+e.amount,0), max=f.length?Math.max(...f.map(e=>e.amount)):0;
+    document.getElementById('exp-count').textContent=f.length;
+    document.getElementById('exp-total').innerHTML=fmt(total);
+    document.getElementById('exp-max').innerHTML=fmt(max);
+  }
+
+  function renderSummary(){
+    const month=document.getElementById('sum-month').value, year=document.getElementById('sum-year').value;
+    const fw=workers.filter(w=>w.month===month&&w.year===year), fe=expenses.filter(e=>e.month===month&&e.year===year);
+    const salTotal=fw.reduce((s,w)=>s+w.amount,0), expTotal=fe.reduce((s,e)=>s+e.amount,0), total=salTotal+expTotal;
+    document.getElementById('sum-salary').innerHTML=fmt(salTotal);
+    document.getElementById('sum-expense').innerHTML=fmt(expTotal);
+    document.getElementById('sum-total').innerHTML=fmt(total);
+    document.getElementById('sum-workers').textContent=fw.length;
+    const cats={}; if(salTotal>0) cats['Worker Salaries']=salTotal;
+    fe.forEach(e=>{ cats[e.cat]=(cats[e.cat]||0)+e.amount; });
+    const tbody=document.getElementById('breakdown-body');
+    tbody.innerHTML=total===0?'<tr><td colspan="3" style="text-align:center;color:#2e4a46;padding:2rem;">No data for this month yet.</td></tr>':Object.entries(cats).map(([k,v])=>`<tr><td style="font-weight:500">${k}</td><td class="num" style="color:var(--accent)">${fmt(v)}</td><td class="num" style="color:var(--muted)">${((v/total)*100).toFixed(1)}%</td></tr>`).join('')+`<tr style="border-top:1px solid #1e3030"><td style="font-weight:500;color:var(--white)">TOTAL</td><td class="num" style="color:var(--accent);font-family:'Bebas Neue',sans-serif;font-size:1.1rem">${fmt(total)}</td><td class="num" style="color:var(--muted)">100%</td></tr>`;
+    calcProfit();
+  }
+
+  function calcProfit(){
+    const month=document.getElementById('sum-month')?document.getElementById('sum-month').value:'';
+    const year=document.getElementById('sum-year')?document.getElementById('sum-year').value:'';
+    const fw=workers.filter(w=>w.month===month&&w.year===year), fe=expenses.filter(e=>e.month===month&&e.year===year);
+    const salTotal=fw.reduce((s,w)=>s+w.amount,0), expTotal=fe.reduce((s,e)=>s+e.amount,0);
+    const revenue=parseFloat(document.getElementById('calc-revenue').value)||0;
+    const extra=parseFloat(document.getElementById('calc-extra').value)||0;
+    const taxRate=parseFloat(document.getElementById('calc-tax').value)||0;
+    const totalCost=salTotal+expTotal+extra;
+    const tax=(Math.max(revenue-totalCost,0)*taxRate)/100;
+    const profit=revenue-totalCost-tax;
+    document.getElementById('calc-out-rev').innerHTML=fmt(revenue);
+    document.getElementById('calc-out-cost').innerHTML=fmt(totalCost);
+    document.getElementById('calc-out-tax').innerHTML=fmt(tax);
+    const el=document.getElementById('calc-out-profit');
+    el.innerHTML=fmt(profit); el.style.color=profit>=0?'#1d9e75':'#e24b4a';
+  }
+
+  renderSalaryTable(); renderExpenseTable();
+</script>
+
+<script>
+/* ═══════════════════════════════════
+   CIRCUIT BOARD — SERVICES SECTION
+═══════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('circuit-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const section = document.getElementById('services');
+    canvas.width  = section.offsetWidth;
+    canvas.height = section.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const G = 44; // grid cell size
+  const COLORS = {
+    line:    'rgba(0,201,167,',
+    glow:    'rgba(0,240,204,',
+    dot:     'rgba(0,255,210,',
+    bg:      'rgba(13,20,20,0.04)',
+    nodeBig: 'rgba(0,201,167,',
+  };
+
+  const traces   = [];   // active moving traces
+  const settled  = [];   // completed/faded line segments kept as dim grid
+
+  /* ── spawn a new trace from a random grid node ── */
+  function spawnTrace() {
+    const cols = Math.floor(canvas.width  / G);
+    const rows = Math.floor(canvas.height / G);
+    const sx   = (Math.floor(Math.random() * cols) + 0.5) * G;
+    const sy   = (Math.floor(Math.random() * rows) + 0.5) * G;
+
+    const dirs  = [[G,0],[-G,0],[0,G],[0,-G]];
+    const segs  = [];
+    let cx = sx, cy = sy;
+    const len = 5 + Math.floor(Math.random() * 10);
+
+    let lastDir = null;
+    for (let i = 0; i < len; i++) {
+      // prefer same direction (70% chance) to make traces look like PCB traces
+      let candidates = dirs.filter(d => !lastDir || d !== lastDir);
+      const d = Math.random() < 0.65 && lastDir ? lastDir : candidates[Math.floor(Math.random() * candidates.length)];
+      const nx = cx + d[0], ny = cy + d[1];
+      if (nx > G/2 && nx < canvas.width - G/2 && ny > G/2 && ny < canvas.height - G/2) {
+        segs.push({ x1: cx, y1: cy, x2: nx, y2: ny });
+        cx = nx; cy = ny; lastDir = d;
+      }
+    }
+    if (segs.length > 2) {
+      traces.push({
+        segs,
+        prog:    0,
+        speed:   0.006 + Math.random() * 0.009,
+        alpha:   0,
+        fadeIn:  true,
+        fadeOut: false,
+        life:    0,
+        maxLife: 180 + Math.floor(Math.random() * 120),
+      });
+    }
+  }
+
+  setInterval(spawnTrace, 280);
+
+  /* ── draw a glowing node at (x,y) ── */
+  function drawNode(x, y, alpha, size) {
+    // outer soft glow
+    const g1 = ctx.createRadialGradient(x, y, 0, x, y, size * 3.5);
+    g1.addColorStop(0, COLORS.glow + (alpha * 0.45) + ')');
+    g1.addColorStop(1, COLORS.glow + '0)');
+    ctx.fillStyle = g1;
+    ctx.beginPath(); ctx.arc(x, y, size * 3.5, 0, Math.PI * 2); ctx.fill();
+
+    // mid ring
+    const g2 = ctx.createRadialGradient(x, y, 0, x, y, size * 1.8);
+    g2.addColorStop(0, COLORS.nodeBig + (alpha * 0.7) + ')');
+    g2.addColorStop(1, COLORS.nodeBig + '0)');
+    ctx.fillStyle = g2;
+    ctx.beginPath(); ctx.arc(x, y, size * 1.8, 0, Math.PI * 2); ctx.fill();
+
+    // solid centre dot
+    ctx.fillStyle = COLORS.dot + alpha + ')';
+    ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* ── draw a glowing line segment ── */
+  function drawSeg(x1, y1, x2, y2, alpha, width) {
+    // glow halo
+    ctx.strokeStyle = COLORS.glow + (alpha * 0.2) + ')';
+    ctx.lineWidth   = width + 4;
+    ctx.lineCap     = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+    // bright core
+    ctx.strokeStyle = COLORS.line + (alpha * 0.85) + ')';
+    ctx.lineWidth   = width;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+
+  /* ── main loop ── */
+  function draw() {
+    // semi-transparent clear for motion trail effect
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    traces.forEach((t, ti) => {
+      /* fade in */
+      if (t.fadeIn) {
+        t.alpha = Math.min(t.alpha + 0.03, 1);
+        if (t.alpha >= 1) t.fadeIn = false;
+      }
+
+      const total = t.segs.length;
+      const drawn = Math.floor(t.prog * total);
+      const frac  = (t.prog * total) - drawn;
+
+      /* draw completed segments */
+      for (let s = 0; s < drawn; s++) {
+        const seg = t.segs[s];
+        drawSeg(seg.x1, seg.y1, seg.x2, seg.y2, t.alpha * 0.55, 1.5);
+        drawNode(seg.x2, seg.y2, t.alpha * 0.65, 2.5);
+      }
+
+      /* draw partial leading segment */
+      if (drawn < total) {
+        const seg = t.segs[drawn];
+        const ex  = seg.x1 + (seg.x2 - seg.x1) * frac;
+        const ey  = seg.y1 + (seg.y2 - seg.y1) * frac;
+        drawSeg(seg.x1, seg.y1, ex, ey, t.alpha * 0.9, 2);
+
+        /* bright moving head with large glow */
+        const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, 16);
+        g.addColorStop(0, 'rgba(180,255,240,' + t.alpha + ')');
+        g.addColorStop(0.3, COLORS.dot + (t.alpha * 0.8) + ')');
+        g.addColorStop(1, 'rgba(0,201,167,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(ex, ey, 16, 0, Math.PI * 2); ctx.fill();
+
+        /* white hot centre */
+        ctx.fillStyle = 'rgba(255,255,255,' + (t.alpha * 0.95) + ')';
+        ctx.beginPath(); ctx.arc(ex, ey, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      /* advance progress */
+      if (t.prog < 1) {
+        t.prog += t.speed;
+      } else {
+        t.life++;
+        if (t.life > t.maxLife) t.fadeOut = true;
+      }
+
+      /* fade out */
+      if (t.fadeOut) {
+        t.alpha -= 0.012;
+        if (t.alpha <= 0) traces.splice(ti, 1);
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  // Kickstart with a few traces
+  for (let i = 0; i < 6; i++) setTimeout(spawnTrace, i * 180);
+  draw();
+})();
+</script>
+
+
+<script>
+/* ═══════════════════════════════════════
+   PARTICLE NETWORK — HERO SECTION
+═══════════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('particle-net');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.closest('.hero');
+
+  /* ── sizing ── */
+  function resize() {
+    canvas.width  = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); buildParticles(); });
+
+  /* ── mouse tracking ── */
+  const mouse = { x: -9999, y: -9999, active: false };
+  hero.addEventListener('mousemove', e => {
+    const r  = hero.getBoundingClientRect();
+    mouse.x  = e.clientX - r.left;
+    mouse.y  = e.clientY - r.top;
+    mouse.active = true;
+  });
+  hero.addEventListener('mouseleave', () => { mouse.active = false; mouse.x = -9999; mouse.y = -9999; });
+
+  /* ── particle config ── */
+  const isMobile     = window.innerWidth < 600;
+  const COUNT        = isMobile ? 30 : 72;
+  const CONNECT_DIST = isMobile ? 100 : 145;  // max px to draw a line
+  const MOUSE_DIST   = 160;   // mouse repel radius
+  const MOUSE_FORCE  = 0.035; // repel strength
+  const SPEED_MAX    = 0.55;
+
+  let particles = [];
+
+  function rand(min, max) { return min + Math.random() * (max - min); }
+
+  function buildParticles() {
+    particles = Array.from({ length: COUNT }, () => ({
+      x:   rand(0, canvas.width),
+      y:   rand(0, canvas.height),
+      vx:  rand(-SPEED_MAX, SPEED_MAX),
+      vy:  rand(-SPEED_MAX, SPEED_MAX),
+      r:   rand(1.5, 3.2),          // radius
+      baseAlpha: rand(0.4, 0.9),    // individual brightness
+      pulse: rand(0, Math.PI * 2),  // phase offset for pulsing
+    }));
+  }
+  buildParticles();
+
+  /* ── helpers ── */
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  function drawParticle(p, t) {
+    const pulse = 0.7 + 0.3 * Math.sin(t * 0.02 + p.pulse);
+    const alpha = p.baseAlpha * pulse;
+
+    /* outer soft glow */
+    const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+    grd.addColorStop(0, `rgba(0,240,204,${alpha * 0.35})`);
+    grd.addColorStop(1, 'rgba(0,201,167,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+
+    /* solid core */
+    ctx.fillStyle = `rgba(0,240,204,${alpha})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawLine(a, b, d) {
+    const strength = 1 - d / CONNECT_DIST;          // 1 = close, 0 = far
+    const alpha    = strength * strength * 0.55;     // quadratic fade
+
+    /* glow halo */
+    ctx.strokeStyle = `rgba(0,201,167,${alpha * 0.25})`;
+    ctx.lineWidth   = strength * 2.5 + 0.5;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+
+    /* bright core line */
+    ctx.strokeStyle = `rgba(0,240,204,${alpha})`;
+    ctx.lineWidth   = strength * 1.2;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  function drawMouseLines(p) {
+    const d = dist(p, mouse);
+    if (d > MOUSE_DIST) return;
+    const alpha = (1 - d / MOUSE_DIST) * 0.75;
+
+    /* bright line to cursor */
+    ctx.strokeStyle = `rgba(0,255,210,${alpha})`;
+    ctx.lineWidth   = (1 - d / MOUSE_DIST) * 2;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  /* ── main loop ── */
+  let t = 0;
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    t++;
+
+    /* update positions */
+    particles.forEach(p => {
+      /* mouse repel */
+      if (mouse.active) {
+        const d = dist(p, mouse);
+        if (d < MOUSE_DIST) {
+          const force = (1 - d / MOUSE_DIST) * MOUSE_FORCE;
+          p.vx += (p.x - mouse.x) / d * force;
+          p.vy += (p.y - mouse.y) / d * force;
+        }
+      }
+
+      /* clamp speed */
+      const spd = Math.hypot(p.vx, p.vy);
+      if (spd > SPEED_MAX) { p.vx = p.vx / spd * SPEED_MAX; p.vy = p.vy / spd * SPEED_MAX; }
+
+      p.x += p.vx; p.y += p.vy;
+
+      /* bounce off walls */
+      if (p.x < 0)              { p.x = 0;              p.vx *= -1; }
+      if (p.x > canvas.width)   { p.x = canvas.width;   p.vx *= -1; }
+      if (p.y < 0)              { p.y = 0;               p.vy *= -1; }
+      if (p.y > canvas.height)  { p.y = canvas.height;  p.vy *= -1; }
+    });
+
+    /* draw connections */
+    ctx.lineCap = 'round';
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const d = dist(particles[i], particles[j]);
+        if (d < CONNECT_DIST) drawLine(particles[i], particles[j], d);
+      }
+    }
+
+    /* draw mouse connections */
+    if (mouse.active) particles.forEach(p => drawMouseLines(p));
+
+    /* draw particles on top */
+    particles.forEach(p => drawParticle(p, t));
+
+    /* draw cursor glow */
+    if (mouse.active) {
+      const mg = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 60);
+      mg.addColorStop(0, 'rgba(0,255,210,0.18)');
+      mg.addColorStop(1, 'rgba(0,201,167,0)');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 60, 0, Math.PI * 2); ctx.fill();
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  loop();
+})();
+</script>
+
+
+<script>
+/* ═══════════════════════════════════════
+   MAGNETIC HOVER — BUTTONS & SERVICE CARDS
+═══════════════════════════════════════ */
+(function(){
+
+  /* ── config ── */
+  const BTN_PULL    = 0.38;   // how strongly buttons pull (0–1)
+  const CARD_PULL   = 0.22;   // how strongly cards pull
+  const TILT_DEG    = 14;     // max 3-D tilt angle for cards (degrees)
+  const EASE_BACK   = 0.12;   // lerp speed snapping back to origin
+
+  /* ── generic magnetic attach ── */
+  function attachMagnetic(el, pull, options = {}) {
+    let animId = null;
+    let curX = 0, curY = 0;   // current offset being rendered
+
+    el.addEventListener('mousemove', e => {
+      const r  = el.getBoundingClientRect();
+      const cx = r.left + r.width  / 2;
+      const cy = r.top  + r.height / 2;
+
+      const targetX = (e.clientX - cx) * pull;
+      const targetY = (e.clientY - cy) * pull;
+
+      /* lerp toward target */
+      function tick() {
+        curX += (targetX - curX) * 0.18;
+        curY += (targetY - curY) * 0.18;
+
+        let transform = `translate(${curX.toFixed(2)}px, ${curY.toFixed(2)}px)`;
+
+        /* 3-D tilt for cards */
+        if (options.tilt) {
+          const r2  = el.getBoundingClientRect();
+          const rx  = ((e.clientY - (r2.top + r2.height / 2)) / r2.height) * -TILT_DEG;
+          const ry  = ((e.clientX - (r2.left + r2.width  / 2)) / r2.width)  *  TILT_DEG;
+          transform += ` perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(10px)`;
+        } else {
+          /* subtle scale-up for buttons */
+          const scale = 1 + Math.hypot(curX, curY) / 600;
+          transform += ` scale(${scale.toFixed(4)})`;
+        }
+
+        el.style.transform = transform;
+        animId = requestAnimationFrame(tick);
+      }
+
+      cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(tick);
+    });
+
+    el.addEventListener('mouseleave', () => {
+      cancelAnimationFrame(animId);
+
+      /* smooth snap back */
+      function snapBack() {
+        curX *= (1 - EASE_BACK);
+        curY *= (1 - EASE_BACK);
+
+        if (Math.abs(curX) < 0.05 && Math.abs(curY) < 0.05) {
+          el.style.transform = '';
+          return;
+        }
+        el.style.transform = `translate(${curX.toFixed(2)}px, ${curY.toFixed(2)}px)`;
+        requestAnimationFrame(snapBack);
+      }
+      requestAnimationFrame(snapBack);
+    });
+  }
+
+  /* ── only run on pointer devices (mouse/trackpad) ── */
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  if (isTouch) return;
+
+  /* ── attach to buttons ── */
+  document.querySelectorAll(
+    '.btn-primary, .btn-secondary, .btn-dark, .btn-add, .nav-cta'
+  ).forEach(el => attachMagnetic(el, BTN_PULL));
+
+  /* ── attach to service cards (with tilt) ── */
+  document.querySelectorAll('.service-card').forEach(el => {
+    attachMagnetic(el, CARD_PULL, { tilt: true });
+
+    /* ripple on click */
+    el.addEventListener('click', e => {
+      const r      = el.getBoundingClientRect();
+      const size   = Math.max(r.width, r.height) * 1.8;
+      const ripple = document.createElement('span');
+      ripple.style.cssText = `
+        position:absolute;
+        border-radius:50%;
+        width:${size}px;height:${size}px;
+        left:${e.clientX - r.left - size/2}px;
+        top:${e.clientY  - r.top  - size/2}px;
+        background:rgba(0,201,167,0.12);
+        transform:scale(0);
+        animation:cardRipple 0.55s ease-out forwards;
+        pointer-events:none;
+        z-index:10;
+      `;
+      el.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 560);
+    });
+  });
+
+  /* ── ripple keyframe (inject once) ── */
+  if (!document.getElementById('magnetic-style')) {
+    const s = document.createElement('style');
+    s.id = 'magnetic-style';
+    s.textContent = `
+      @keyframes cardRipple {
+        to { transform: scale(1); opacity: 0; }
+      }
+      .service-card { cursor: pointer; overflow: hidden; position: relative; }
+    `;
+    document.head.appendChild(s);
+  }
+
+})();
+</script>
+
+
+<script>
+/* ── HAMBURGER NAV ── */
+const hamBtn   = document.getElementById('ham-btn');
+const mobileNav = document.getElementById('mobile-nav');
+
+hamBtn.addEventListener('click', () => {
+  hamBtn.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+
+function closeNav() {
+  hamBtn.classList.remove('open');
+  mobileNav.classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>
